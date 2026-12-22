@@ -1,4 +1,4 @@
-ï»¿# Human Activity Classification Using Deep Learning
+# Human Activity Classification Using Deep Learning
 
 ## About the Project
 
@@ -17,22 +17,22 @@ The model identifies two activities:
 
 ## Technologies Used
 
-- **Python** â€“ Main programming language.
-- **PyTorch** â€“ Used to build and train the classification model.
-- **MobileNetV2** â€“ Used for classifying standing and walking images.
-- **YOLO11** â€“ Used to detect people in video frames.
-- **ByteTrack** â€“ Used to track people across frames.
-- **OpenCV** â€“ Used for reading, processing and saving videos.
-- **Torchvision** â€“ Used for image preprocessing and model loading.
-- **NumPy** â€“ Used for numerical operations.
-- **Scikit-learn** â€“ Used to evaluate the model.
-- **Matplotlib** â€“ Used to visualise training and evaluation results.
+- **Python** – Main programming language.
+- **PyTorch** – Used to build and train the classification model.
+- **MobileNetV2** – Used for classifying standing and walking images.
+- **YOLO11** – Used to detect people in video frames.
+- **ByteTrack** – Used to track people across frames.
+- **OpenCV** – Used for reading, processing and saving videos.
+- **Torchvision** – Used for image preprocessing and model loading.
+- **NumPy** – Used for numerical operations.
+- **Scikit-learn** – Used to evaluate the model.
+- **Matplotlib** – Used to visualise training and evaluation results.
 
 ## How the Project Works
 
 The project combines three main components.
 
-### 1. Activity Classification â€“ MobileNetV2
+### 1. Activity Classification – MobileNetV2
 
 I used MobileNetV2 as the image classification model. It starts with pretrained ImageNet weights, which provide useful image features.
 
@@ -40,13 +40,13 @@ Instead of training the entire network from scratch, I kept the feature extracti
 
 The classification head contains a dropout layer with a probability of 0.3 and a fully connected layer that produces the two class outputs.
 
-### 2. Person Detection â€“ YOLO11
+### 2. Person Detection – YOLO11
 
 For video input, the system first detects people in each frame using YOLO11.
 
 Once a person is detected, the system extracts the corresponding bounding box and passes the cropped image to the classification model.
 
-### 3. Person Tracking â€“ ByteTrack
+### 3. Person Tracking – ByteTrack
 
 Detecting a person in every frame is not enough because the system also needs to recognise the same person across different frames.
 
@@ -72,11 +72,11 @@ The training and validation distribution is:
 | Walking | 80 | 20 |
 | **Total** | **160** | **40** |
 
-The original collected images are kept separately in the `data/source` directory.
+The dataset contains 200 images in total, with 100 images for each activity.
 
 ### Image Preprocessing
 
-Before training, all images are resized to 224 Ã— 224 pixels.
+Before training, all images are resized to 224 × 224 pixels.
 
 I applied the following transformations to the training images:
 
@@ -99,7 +99,7 @@ The following configuration was used for training:
 | Model | MobileNetV2 |
 | Pretrained Weights | ImageNet |
 | Number of Classes | 2 |
-| Input Size | 224 Ã— 224 |
+| Input Size | 224 × 224 |
 | Batch Size | 8 |
 | Epochs | 15 |
 | Learning Rate | 0.0001 |
@@ -170,12 +170,10 @@ python src/train.py
 python src/evaluate.py
 ```
 
-### 6. Run Activity Recognition on a Video
+### 6. Final Video Demonstration
 
-```bash
-python src/detect_track_activity.py --source data/demo_videos/walking_new.mp4 --output outputs/predictions/final_demo.mp4
-```
-
+The completed video demonstration is available below:
+[Watch Human Activity Final Demo](Human_Activity_Final_Demo.mp4)
 ### 7. Run Using a Webcam
 
 ```bash
@@ -195,40 +193,35 @@ human-activity-classifier/
 |   |   +-- walking/
 |   |
 |   +-- validation/
-|   |   +-- standing/
-|   |   +-- walking/
-|   |
-|   +-- source/
-|   +-- demo_videos/
+|       +-- standing/
+|       +-- walking/
 |
 +-- models/
 |   +-- best_model.pth
-|   +-- best_model_large.pth
 |
 +-- outputs/
 |   +-- graphs/
-|   |   +-- confusion_matrix.png
-|   |   +-- training_history.png
-|   |
-|   +-- predictions/
+|       +-- confusion_matrix.png
+|       +-- training_history.png
 |
 +-- src/
 |   +-- config.py
-|   +-- dataset.py
-|   +-- model.py
-|   +-- train.py
-|   +-- train_large.py
-|   +-- evaluate.py
-|   +-- detect_track_activity.py
-|   +-- temporal_activity.py
-|   +-- inspect_videos.py
-|   +-- preview_videos.py
-|   +-- preview_final_demos.py
 |   +-- create_contact_sheet.py
-|   +-- split_dataset.py
+|   +-- dataset.py
+|   +-- detect_track_activity.py
 |   +-- download_demo_videos.py
 |   +-- download_fresh_videos.py
 |   +-- download_standing_video.py
+|   +-- evaluate.py
+|   +-- inspect_videos.py
+|   +-- model.py
+|   +-- predict_video.py
+|   +-- preview_final_demos.py
+|   +-- preview_videos.py
+|   +-- split_dataset.py
+|   +-- temporal_activity.py
+|   +-- train.py
+|   +-- train_large.py
 |
 +-- Human_Activity_Final_Demo.mp4
 +-- webcam_test.py
@@ -266,3 +259,4 @@ Building this project gave me an opportunity to work with image classification, 
 MobileNetV2 handles activity classification, YOLO11 detects people, and ByteTrack follows their movement across video frames.
 
 The project currently recognises standing and walking activities and demonstrates the predictions on video footage. Although the classification performance can be improved, the complete pipeline provides a good foundation for further development.
+
